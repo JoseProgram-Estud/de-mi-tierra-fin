@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Clientes | Sabores de mi Tierra</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body class="bg-crema">
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden" style="max-width: 900px; width: 100%;">
+        <div class="row g-0">
+            <div class="col-md-5 d-none d-md-block" style="background: url('https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&q=80') center/cover;">
+                <div class="h-100 w-100 d-flex flex-column justify-content-end p-4 text-white" style="background: rgba(0,0,0,0.3);">
+                    <h3 class="fw-bold">Bienvenido de vuelta</h3>
+                    <p class="small">Accede para gestionar tus reservas y disfrutar de beneficios exclusivos.</p>
+                </div>
+            </div>
+
+            <div class="col-md-7 bg-white p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <a href="./index.html" class="text-decoration-none text-success-custom fw-bold">
+                        <i class="fas fa-arrow-left me-2"></i> Volver al inicio
+                    </a>
+                </div>
+
+                <ul class="nav nav-pills mb-4 justify-content-center custom-pills" id="authTab" role="tablist">
+                    <li class="nav-item">
+                        <button class="nav-link active" id="login-tab" data-bs-toggle="pill" data-bs-target="#login" type="button">Ingresar</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" id="register-tab" data-bs-toggle="pill" data-bs-target="#register" type="button">Registrarse</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="login">
+
+                        <form id="formLogin">
+
+                            <div class="mb-3">
+
+                                <label class="form-label small fw-bold">
+                                    Correo Electrónico
+                                </label>
+
+                                <input
+                                        type="email"
+                                        id="correo"
+                                        class="form-control bg-light border-0 py-2"
+                                        placeholder="usuario@email.com"
+                                        required
+                                >
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label class="form-label small fw-bold">
+                                    Contraseña
+                                </label>
+
+                                <input
+                                        type="password"
+                                        id="password"
+                                        class="form-control bg-light border-0 py-2"
+                                        placeholder="********"
+                                        required
+                                >
+
+                            </div>
+
+                            <button
+                                    type="submit"
+                                    class="btn btn-primary-custom w-100 py-2 fw-bold"
+                            >
+                                ENTRAR
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <div class="tab-pane fade" id="register">
+                        <form id="formRegistro">
+
+                            <div class="mb-4 text-center">
+                                <label class="form-label d-block small fw-bold mb-2">Tipo de Cuenta</label>
+                                <div class="btn-group w-100" role="group" id="regTipoUsuario">
+                                    <input type="radio" class="btn-check" name="tipoUsuario" id="tipoPersona" value="persona" checked autocomplete="off">
+                                    <label class="btn btn-outline-secondary btn-sm py-2" for="tipoPersona">
+                                        <i class="fas fa-user me-2"></i>Persona
+                                    </label>
+
+                                    <input type="radio" class="btn-check" name="tipoUsuario" id="tipoEmpresa" value="empresa" autocomplete="off">
+                                    <label class="btn btn-outline-secondary btn-sm py-2" for="tipoEmpresa">
+                                        <i class="fas fa-building me-2"></i>Empresa
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold" id="lblRegNombre">Nombre Completo</label>
+                                <input type="text" id="regNombre" class="form-control bg-light border-0 py-2" placeholder="Tu nombre" required>
+                            </div>
+
+                            <div id="camposEmpresa" style="display: none; opacity: 0; transition: opacity 0.3s ease-in-out;">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold">RUC (11 dígitos)</label>
+                                    <input type="number" id="regRuc" class="form-control bg-light border-0 py-2" placeholder="Ej. 20123456789" oninput="if(this.value.length > 11) this.value = this.value.slice(0,11);">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold">Razón Social</label>
+                                    <input type="text" id="regRazonSocial" class="form-control bg-light border-0 py-2" placeholder="Nombre legal de la empresa">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Correo Electrónico</label>
+                                <input type="email" id="regCorreo" class="form-control bg-light border-0 py-2" placeholder="ejemplo@email.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Contraseña</label>
+                                <input type="password" id="regPassword" class="form-control bg-light border-0 py-2" placeholder="Mínimo 8 caracteres" required>
+                            </div>
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="terms" required>
+                                <label class="form-check-label small" for="terms">Acepto los términos y condiciones</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary-custom w-100 py-2 fw-bold">CREAR CUENTA</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // LÓGICA DE INTERFAZ: CAMBIO DINÁMICO DE CAMPOS
+    const tipoPersona = document.getElementById("tipoPersona");
+    const tipoEmpresa = document.getElementById("tipoEmpresa");
+    const camposEmpresa = document.getElementById("camposEmpresa");
+    const regNombre = document.getElementById("regNombre");
+    const lblRegNombre = document.getElementById("lblRegNombre");
+    const regRuc = document.getElementById("regRuc");
+    const regRazonSocial = document.getElementById("regRazonSocial");
+
+    function alternarTipoCuenta() {
+        if (tipoEmpresa.checked) {
+            // Configuración para Empresa
+            lblRegNombre.textContent = "Nombre del Representante";
+            regNombre.placeholder = "Nombre de quien registra la empresa";
+
+            // Mostrar con animación suave
+            camposEmpresa.style.display = "block";
+            setTimeout(() => {
+                camposEmpresa.style.opacity = "1";
+            }, 10);
+
+            // Hacer obligatorios los campos nuevos
+            regRuc.required = true;
+            regRazonSocial.required = true;
+        } else {
+            // Configuración para Persona
+            lblRegNombre.textContent = "Nombre Completo";
+            regNombre.placeholder = "Tu nombre";
+
+            // Ocultar suavemente
+            camposEmpresa.style.opacity = "0";
+            setTimeout(() => {
+                camposEmpresa.style.display = "none";
+            }, 300);
+
+            // Quitar obligatoriedad para no romper el envío
+            regRuc.required = false;
+            regRazonSocial.required = false;
+        }
+    }
+
+    tipoPersona.addEventListener("change", alternarTipoCuenta);
+    tipoEmpresa.addEventListener("change", alternarTipoCuenta);
+
+
+    // ENVÍO DE FORMULARIO LOGIN
+    document
+      .getElementById("formLogin")
+      .addEventListener("submit", async function(e) {
+
+        e.preventDefault();
+
+        const correo = document.getElementById("correo").value;
+
+        const password = document.getElementById("password").value;
+
+        try {
+
+          const response = await fetch("http://localhost:8080/usuarios/login", {
+
+            method: "POST",
+
+            headers: {
+              "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+              correo,
+              password
+            })
+
+          });
+
+          const usuario = await response.json();
+
+          if(usuario && usuario.id) {
+
+            // GUARDAR SESIÓN
+            localStorage.setItem("usuarioId", usuario.id);
+            localStorage.setItem("nombre", usuario.nombre || "");
+            if(usuario.tipoUsuario) {
+              localStorage.setItem("tipoUsuario", usuario.tipoUsuario);
+            }
+
+            // VALIDAR ROL
+            if(usuario.rol){
+              localStorage.setItem("rol", usuario.rol.nombre);
+            }
+
+            alert("Bienvenido " + usuario.nombre);
+
+            // REDIRECCIÓN
+            window.location.href = "index.html";
+
+          } else {
+
+            alert("Correo o contraseña incorrectos");
+
+          }
+
+        } catch(error) {
+
+          console.error(error);
+
+          alert("Error de conexión");
+
+        }
+
+    });
+
+    // ENVÍO DE FORMULARIO REGISTRO
+    document.getElementById("formRegistro").addEventListener("submit", async function(e) {
+        e.preventDefault();
+
+        // Captura de datos compartidos
+        const tipoCuenta = document.querySelector('input[name="tipoUsuario"]:checked').value;
+        const nombre = document.getElementById("regNombre").value;
+        const correo = document.getElementById("regCorreo").value;
+        const password = document.getElementById("regPassword").value;
+
+        // Construcción del objeto JSON de envío básico
+        const bodyData = {
+            tipoUsuario: tipoCuenta,
+            nombre,
+            correo,
+            password
+        };
+
+        // Añadir campos de empresa opcionales si aplica
+        if (tipoCuenta === "empresa") {
+            bodyData.ruc = regRuc.value;
+            bodyData.razonSocial = regRazonSocial.value;
+        }
+
+        try {
+            const response = await fetch("http://localhost:8080/usuarios", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(bodyData)
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                alert("Usuario registrado correctamente. Ahora puede iniciar sesión.");
+                document.getElementById("formRegistro").reset();
+                alternarTipoCuenta(); // Restablece los campos visuales
+
+                // Cambiar al tab de login
+                const loginTab = new bootstrap.Tab(document.getElementById('login-tab'));
+                loginTab.show();
+            } else {
+                alert("Hubo un error al registrar el usuario");
+            }
+        } catch(error) {
+            console.error(error);
+            alert("Error de conexión");
+        }
+    });
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

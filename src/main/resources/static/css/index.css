@@ -1,0 +1,273 @@
+:root {
+    --verde-principal: #2d5a27;
+    --verde-claro: #4a7c44;
+    --crema: #fdfaf5;
+    --madera: #8b4513;
+    --texto: #333;
+}
+.text-success-custom { color: var(--verde-principal); }
+.bg-crema { background-color: var(--crema); }
+
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--texto);
+    background-color: var(--crema);
+}
+
+h1, h2, .section-title {
+    font-family: 'Playfair Display', serif;
+}
+
+/* NAVBAR */
+.navbar {
+    background-color: var(--verde-principal);
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.btn-booking {
+    background-color: var(--madera);
+    color: white;
+    border-radius: 25px;
+    padding: 8px 25px;
+    font-weight: 600;
+}
+
+.btn-booking:hover {
+    background-color: #A0522D;
+    color: white;
+}
+
+/* HERO SECTION */
+.hero-section {
+    height: 80vh;
+   background: url('../images/back-vegetales-01.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.btn-primary-custom {
+    background-color: var(--verde-principal);
+    border-color: var(--verde-principal);
+    color: white;
+    padding: 12px 30px;
+}
+
+.btn-primary-custom:hover {
+    background-color: var(--verde-claro);
+    color: white;
+}
+
+/* CARDS */
+.info-card {
+    background: white;
+    border-radius: 15px;
+    transition: transform 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+}
+
+.section-title {
+    color: var(--verde-principal);
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 60px; height: 3px;
+    background-color: var(--madera);
+}
+
+footer {
+    background-color: var(--verde-principal);
+}
+
+
+
+
+/* ESTILOS DEL MENÚ */
+.text-success-custom {
+    color: var(--verde-principal);
+}
+
+.divider-custom {
+    width: 80px;
+    height: 4px;
+    background-color: var(--madera);
+    margin-top: 15px;
+    border-radius: 2px;
+}
+
+/* Pills (Pestañas) */
+.custom-pills .nav-link {
+    color: var(--verde-principal);
+    background-color: transparent;
+    border: 1px solid var(--verde-principal);
+    margin: 0 5px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.custom-pills .nav-link.active {
+    background-color: var(--verde-principal) !important;
+    color: white !important;
+}
+
+/* Menu Cards */
+.menu-card {
+    transition: all 0.3s ease;
+    border-radius: 15px;
+}
+
+.menu-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+.menu-card img {
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px 15px 0 0;
+}
+
+.badge-special {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--madera);
+    color: white;
+    padding: 8px 15px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.price-tag {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--verde-principal);
+    margin-top: 10px;
+}
+
+
+
+
+
+
+
+/* ESTILOS DE RESERVAS */
+#reservas .form-control:focus, 
+#reservas .form-select:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(45, 90, 39, 0.25);
+    border: 1px solid var(--verde-principal);
+}
+
+.reservation-info {
+    border-left-width: 6px !important;
+}
+
+#formReserva .btn-primary-custom {
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+#formReserva .btn-primary-custom:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(45, 90, 39, 0.4) !important;
+}
+
+/* Ajuste para inputs en móviles */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+    .reservation-info {
+        text-align: center;
+    }
+}
+
+
+/* Color para la caja de ubicación */
+.bg-success-custom {
+    background-color: var(--verde-principal);
+}
+
+/* Efecto hover suave para las tarjetas de turismo */
+#turismo .card {
+    transition: transform 0.3s ease;
+}
+
+#turismo .card:hover {
+    transform: translateY(-5px);
+}
+
+/* Para que el mapa se vea bien en móviles */
+@media (max-width: 991px) {
+    #ubicacion iframe {
+        height: 350px;
+    }
+}
+
+
+/* Estilos adicionales para Login */
+.bg-crema {
+    background-color: var(--crema);
+}
+
+.custom-pills .nav-link {
+    font-size: 0.9rem;
+    padding: 8px 25px;
+}
+
+/* Estilo para los inputs del Login */
+#login .form-control, #register .form-control {
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+#login .form-control:focus, #register .form-control:focus {
+    background-color: #fff;
+    border: 1px solid var(--verde-principal);
+    box-shadow: none;
+}
+
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 576px) {
+    .card {
+        margin: 10px;
+    }
+}
+
+.usuario-card{
+    background: white;
+    padding: 20px;
+    margin: 10px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}

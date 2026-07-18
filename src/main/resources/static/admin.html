@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Sabores de mi Tierra</title>
+
+    <!-- Bootstrap 5 para el Grid y Utilidades -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Montserrat & Playfair -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #2d5a27; /* Verde Campestre */
+            --accent-color: #8b4513;  /* Tierra/Madera */
+            --bg-body: #f4f7f6;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 80px;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-body);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* --- SIDEBAR --- */
+        #sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #sidebar.active {
+            width: var(--sidebar-collapsed-width);
+        }
+
+        .sidebar-header {
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .sidebar-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            display: block;
+        }
+
+        #sidebar.active .sidebar-header h3 { display: none; }
+
+        .nav-links {
+            list-style: none;
+            padding: 0;
+            flex-grow: 1;
+        }
+
+        .nav-links li a {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-links li a:hover, .nav-links li.active a {
+            color: white;
+            background: rgba(255,255,255,0.1);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .nav-links li a i {
+            margin-right: 15px;
+            font-size: 1.1rem;
+        }
+
+        #sidebar.active .nav-links li a span { display: none; }
+
+        .logout-btn {
+            margin-bottom: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- CONTENIDO PRINCIPAL --- */
+        #content {
+            margin-left: var(--sidebar-width);
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        #content.active {
+            margin-left: var(--sidebar-collapsed-width);
+        }
+
+        /* --- CARDS (GLASSMORPHISM) --- */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            opacity: 0.8;
+        }
+
+        /* --- TABLA --- */
+        .table-container {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .table thead th {
+            background: #f8fafc;
+            border: none;
+            color: #64748b;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            padding: 15px;
+        }
+
+        .table tbody td {
+            padding: 15px;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .role-badge {
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .role-admin { background: #fee2e2; color: #dc2626; }
+        .role-worker { background: #dcfce7; color: #16a34a; }
+        .role-client { background: #f1f5f9; color: #475569; }
+
+        /* --- BOTONES --- */
+        .btn-premium {
+            background: var(--primary-color);
+            color: white;
+            border-radius: 12px;
+            padding: 10px 25px;
+            border: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-premium:hover {
+            background: #23461e;
+            box-shadow: 0 4px 15px rgba(45, 90, 39, 0.3);
+        }
+
+        .btn-export {
+            background: var(--accent-color);
+        }
+
+        /* Secciones ocultas por defecto */
+        .admin-section { display: none; }
+        .admin-section.active { display: block; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            #sidebar { left: -260px; }
+            #sidebar.active { left: 0; width: 260px; }
+            #sidebar.active .nav-links li a span { display: inline; }
+            #content { margin-left: 0; }
+            #content.active { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+    <div class="sidebar-header">
+        <i class="fas fa-leaf fa-2x mb-2 text-success"></i>
+        <h3>SABORES DE MI TIERRA</h3>
+    </div>
+
+    <ul class="nav-links">
+        <li class="active" onclick="showSection('dashboard', this)">
+            <a href="javascript:void(0)"><i class="fas fa-chart-line"></i><span>Dashboard</span></a>
+        </li>
+        <li onclick="showSection('usuarios', this)">
+            <a href="javascript:void(0)"><i class="fas fa-users-cog"></i><span>Gestión Usuarios</span></a>
+        </li>
+        <li onclick="showSection('reportes', this)">
+            <a href="javascript:void(0)"><i class="fas fa-file-alt"></i><span>Reportes</span></a>
+        </li>
+    </ul>
+
+    <div class="logout-btn">
+        <a href="index.html" class="text-white text-decoration-none d-flex align-items-center p-4">
+            <i class="fas fa-sign-out-alt me-3"></i><span>Cerrar Sesión</span>
+        </a>
+    </div>
+</nav>
+
+<!-- CONTENT -->
+<div id="content">
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <button id="sidebarCollapse" class="btn btn-white shadow-sm border-0">
+            <i class="fas fa-bars"></i>
+        </button>
+        <h4 id="section-title">Dashboard Principal</h4>
+        <div class="user-profile dropdown profile-dropdown" style="cursor: pointer;">
+            <div class="d-flex align-items-center" data-bs-toggle="dropdown" aria-expanded="false">
+                <div class="rounded-circle bg-success text-white d-flex justify-content-center align-items-center me-2 shadow-sm" style="width: 35px; height: 35px;">
+                  <i class="fas fa-user"></i>
+                </div>
+                <span class="fw-bold" id="adminNameDisplay">Admin</span>
+            </div>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                <li><a class="dropdown-item py-2 text-danger" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: DASHBOARD -->
+    <section id="dashboard-section" class="admin-section active">
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="glass-card stat-card d-flex align-items-center justify-content-between">
+                    <div>
+                        <p class="text-muted small mb-1">Usuarios Totales</p>
+                        <h2 class="fw-bold mb-0" id="stat-total-usuarios">0</h2>
+                    </div>
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="glass-card stat-card d-flex align-items-center justify-content-between">
+                    <div>
+                        <p class="text-muted small mb-1">Reservas Hoy</p>
+                        <h2 class="fw-bold mb-0" id="stat-reservas-hoy">0</h2>
+                    </div>
+                    <i class="fas fa-calendar-check text-info"></i>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="glass-card stat-card d-flex align-items-center justify-content-between">
+                    <div>
+                        <p class="text-muted small mb-1">Personas Atendidas</p>
+                        <h2 class="fw-bold mb-0" id="stat-ventas-mes">0 pers.</h2>
+                    </div>
+                    <i class="fas fa-coins text-warning"></i>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="glass-card stat-card d-flex align-items-center justify-content-between">
+                    <div>
+                        <p class="text-muted small mb-1">Mesas Atendidas</p>
+                        <h2 class="fw-bold mb-0" id="stat-mesas-atendidas">158</h2>
+                    </div>
+                    <i class="fas fa-utensils text-success"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: GESTIÓN USUARIOS -->
+    <section id="usuarios-section" class="admin-section">
+        <div class="table-container">
+            <div class="d-flex justify-content-between mb-4">
+                <div class="search-box w-100">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-muted"></i></span>
+                        <input type="text" id="userInputSearch" class="form-control border-start-0 shadow-none" placeholder="Buscar por nombre o correo...">
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table" id="userTable">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Tipo</th>
+                        <th>RUC / Razón Social</th>
+                        <th>Rol</th>
+                        <th>Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody id="userTableBody">
+                    <!-- Datos cargados via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: REPORTES -->
+    <section id="reportes-section" class="admin-section">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="glass-card">
+                    <h5 class="fw-bold mb-4">Rendimiento por Trabajador</h5>
+                    <div id="workerPerformanceList">
+                        <!-- Datos via JS -->
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="glass-card text-center">
+                    <i class="fas fa-file-pdf fa-4x text-danger mb-4"></i>
+                    <h5>Reporte Ejecutivo</h5>
+                    <p class="small text-muted mb-4">Genera un PDF detallado del rendimiento mensual de ventas y atención.</p>
+                    <button onclick="exportToPDF()" class="btn btn-premium btn-export w-100 py-3">
+                        <i class="fas fa-download me-2"></i>EXPORTAR A PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- JS Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Configuración de URLs de Backend
+    const API_BASE_URL = "http://localhost:8080";
+    const API_URLS = {
+        usuarios: API_BASE_URL + "/admin/usuarios",
+        reportes: API_BASE_URL + "/admin/reporte/pdf",
+        updateRol: API_BASE_URL + "/admin/usuarios", // /{id}/rol/{rolId}
+        deleteUser: API_BASE_URL + "/admin/usuarios" // /{id}
+    };
+
+    // --- MANEJO DE SESIÓN Y SEGURIDAD ---
+    window.onload = () => {
+        const rol = localStorage.getItem("rol");
+        if (rol !== "ADMIN") {
+            alert("Acceso denegado. No tienes permisos de administrador.");
+            window.location.href = "index.html";
+            return;
+        }
+
+        const nombre = localStorage.getItem("nombre");
+        const primerNombre = nombre ? nombre.split(' ')[0] : "Admin";
+        document.getElementById("adminNameDisplay").innerText = primerNombre;
+
+        loadUsers();
+        loadDashboardStats();
+    };
+
+    function logout() {
+        localStorage.removeItem("usuarioId");
+        localStorage.removeItem("nombre");
+        localStorage.removeItem("rol");
+        window.location.href = "index.html";
+    }
+
+    // --- MANEJO DE SECCIONES (TABS) ---
+    function showSection(sectionId, element) {
+        document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-links li').forEach(l => l.classList.remove('active'));
+
+        document.getElementById(sectionId + '-section').classList.add('active');
+        element.classList.add('active');
+
+        const titles = { dashboard: 'Dashboard Principal', usuarios: 'Gestión de Usuarios', reportes: 'Reportes de Sistema' };
+        document.getElementById('section-title').innerText = titles[sectionId];
+
+        if(sectionId === 'usuarios') loadUsers();
+        if(sectionId === 'reportes') loadWorkerReports();
+    }
+
+    // --- COLLAPSE SIDEBAR ---
+    document.getElementById('sidebarCollapse').addEventListener('click', function() {
+        document.getElementById('sidebar').classList.toggle('active');
+        document.getElementById('content').classList.toggle('active');
+    });
+
+    // --- FETCH DASHBOARD STATS ---
+    async function loadDashboardStats() {
+        try {
+            const response = await fetch(API_BASE_URL + "/admin/reservas");
+            const reservas = await response.json();
+            
+            let reservasHoy = 0;
+            let mesasAtendidas = 0;
+            let totalPersonasAtendidas = 0;
+            
+            const hoyStr = new Date().toISOString().split('T')[0];
+
+            reservas.forEach(r => {
+                if (r.fecha === hoyStr) reservasHoy++;
+                if (r.estado === "Atendido") {
+                    mesasAtendidas++;
+                    totalPersonasAtendidas += r.personas;
+                }
+            });
+
+            document.getElementById("stat-reservas-hoy").innerText = reservasHoy;
+            document.getElementById("stat-ventas-mes").innerText = totalPersonasAtendidas + " pers.";
+            document.getElementById("stat-mesas-atendidas").innerText = mesasAtendidas;
+
+        } catch (error) {
+            console.error("Error al cargar stats:", error);
+        }
+    }
+
+    // --- FETCH USUARIOS ---
+    async function loadUsers() {
+        const tableBody = document.getElementById('userTableBody');
+        tableBody.innerHTML = '<tr><td colspan="7" class="text-center">Cargando datos...</td></tr>';
+
+        try {
+            const response = await fetch(API_URLS.usuarios);
+            const users = await response.json();
+
+            tableBody.innerHTML = '';
+            
+            if (users.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="7" class="text-center">No hay usuarios registrados</td></tr>';
+                document.getElementById('stat-total-usuarios').innerText = 0;
+                return;
+            }
+
+            users.forEach(u => {
+                const tipo = u.tipoUsuario ? u.tipoUsuario : "PERSONA";
+                const rucOrRazon = tipo === "EMPRESA" ? (u.ruc + " - " + u.razonSocial) : "-";
+                const rolNombre = u.rol ? u.rol.nombre : "SIN ROL";
+                
+                const row = `
+                    <tr>
+                        <td>#${u.id}</td>
+                        <td class="fw-bold">${u.nombre}</td>
+                        <td>${u.correo}</td>
+                        <td><span class="badge bg-light text-dark">${tipo}</span></td>
+                        <td>${rucOrRazon}</td>
+                        <td><span class="role-badge role-${rolNombre.toLowerCase()}">${rolNombre}</span></td>
+                        <td>
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-light shadow-sm" data-bs-toggle="dropdown">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                                <ul class="dropdown-menu shadow border-0">
+                                    <li><a class="dropdown-item small" href="#" onclick="changeRole(${u.id}, 3)">Hacer Admin</a></li>
+                                    <li><a class="dropdown-item small" href="#" onclick="changeRole(${u.id}, 2)">Hacer Trabajador</a></li>
+                                    <li><a class="dropdown-item small" href="#" onclick="changeRole(${u.id}, 1)">Hacer Cliente</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item small text-danger" href="#" onclick="deleteUser(${u.id})">Eliminar</a></li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                tableBody.insertAdjacentHTML('beforeend', row);
+            });
+
+            document.getElementById('stat-total-usuarios').innerText = users.length;
+
+        } catch (error) {
+            console.error(error);
+            tableBody.innerHTML = '<tr><td colspan="7" class="text-danger">Error al conectar con el servidor local.</td></tr>';
+        }
+    }
+
+    // --- ACTUALIZAR ROL ---
+    async function changeRole(userId, rolId) {
+        if(confirm('¿Seguro que deseas cambiar el rol de este usuario?')) {
+            try {
+                const response = await fetch(`${API_URLS.updateRol}/${userId}/rol/${rolId}`, { method: 'PUT' });
+                if(response.ok) {
+                    loadUsers();
+                } else {
+                    alert('Error al actualizar el rol');
+                }
+            } catch (error) {
+                alert('Error de conexión');
+            }
+        }
+    }
+
+    // --- ELIMINAR USUARIO ---
+    async function deleteUser(userId) {
+        if(confirm('¿Seguro que deseas eliminar definitivamente este usuario?')) {
+            try {
+                const response = await fetch(`${API_URLS.deleteUser}/${userId}`, { method: 'DELETE' });
+                if(response.ok) {
+                    loadUsers();
+                } else {
+                    alert('Error al eliminar');
+                }
+            } catch (error) {
+                alert('Error de conexión');
+            }
+        }
+    }
+
+    // --- REPORTES POR TRABAJADOR ---
+    function loadWorkerReports() {
+        const container = document.getElementById('workerPerformanceList');
+        // Datos Mock (idealmente se consultarían al backend con un /admin/reportes/trabajadores)
+        const workers = [
+            { nombre: "Carlos Solis", mesas: 45, color: "#2d5a27" },
+            { nombre: "Luz Maravi", mesas: 32, color: "#8b4513" },
+            { nombre: "Pedro Diaz", mesas: 18, color: "#475569" }
+        ];
+
+        container.innerHTML = workers.map(w => `
+            <div class="mb-4">
+                <div class="d-flex justify-content-between mb-1">
+                    <span class="small fw-bold">${w.nombre}</span>
+                    <span class="small">${w.mesas} mesas</span>
+                </div>
+                <div class="progress" style="height: 10px;">
+                    <div class="progress-bar" style="width: ${(w.mesas/50)*100}%; background-color: ${w.color}"></div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // --- EXPORTAR PDF ---
+    function exportToPDF() {
+        window.location.href = API_URLS.reportes;
+    }
+
+    // --- FILTRO DE BÚSQUEDA ---
+    document.getElementById('userInputSearch').addEventListener('keyup', function() {
+        const value = this.value.toLowerCase();
+        const rows = document.querySelectorAll('#userTableBody tr');
+
+        rows.forEach(row => {
+            const text = row.innerText.toLowerCase();
+            row.style.display = text.includes(value) ? '' : 'none';
+        });
+    });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabores de mi Tierra | Recreo Campestre</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/index.css" />
+    <style>
+      /* Dropdown on hover for profile */
+      .profile-dropdown:hover .dropdown-menu {
+        display: block;
+        margin-top: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <i class="fas fa-leaf me-2"></i>Sabores de mi Tierra
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#nosotros">Nosotros</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#menu">Menú Digital</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#turismo">Turismo</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#ubicacion">Ubicación</a>
+            </li>
+            <li class="nav-item ms-lg-3" id="navAuth">
+              <a class="btn btn-outline-light" href="login.html">Iniciar Sesión</a>
+            </li>
+            <li class="nav-item ms-lg-3" id="navReservaBtn">
+              <a class="btn btn-booking" href="#reservas">Reservar Online</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero-section">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content text-center text-white">
+        <h1 class="display-2 mb-3">Tradición y Naturaleza en Masma Chicche</h1>
+        <p class="lead mb-4">
+          Descubre el sabor auténtico de la trucha en el corazón de Jauja.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+          <a href="#menu" class="btn btn-lg btn-primary-custom"
+            >Ver Especialidad</a
+          >
+          <a href="#turismo" class="btn btn-lg btn-outline-light"
+            >Atractivo Turístico</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- INFO RÁPIDA -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <div class="row g-4 text-center">
+          <div class="col-md-4">
+            <div class="info-card p-4">
+              <i class="fas fa-map-marked-alt fa-2x mb-3 text-success"></i>
+              <h5>Ubicación</h5>
+              <p class="text-muted">Masma Chicche - Jauja, Junín</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="info-card p-4 border-start border-end">
+              <i class="fas fa-utensils fa-2x mb-3 text-success"></i>
+              <h5>Especialidad</h5>
+              <p class="text-muted">Comidas basadas en la Trucha fresca</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="info-card p-4">
+              <i class="fas fa-mountain fa-2x mb-3 text-success"></i>
+              <h5>Turismo cercano</h5>
+              <p class="text-muted">Bosque de Puyas a solo 10 min.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOSOTROS (Misión/Visión) -->
+    <section id="nosotros" class="py-5">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <img
+              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80"
+              alt="Restaurante"
+              class="img-fluid rounded-4 shadow"
+            />
+          </div>
+          <div class="col-lg-6 ps-lg-5">
+            <h2 class="section-title mb-4">Nuestra Misión</h2>
+            <p class="fst-italic text-muted">
+              "Brindar a nuestros comensales una experiencia gastronómica
+              auténtica que rinda homenaje a nuestras raíces..."
+            </p>
+            <h2 class="section-title mt-5 mb-4">Nuestra Visión</h2>
+            <p class="text-muted">
+              "Ser reconocidos como el restaurante campestre referente del
+              distrito, preservando la identidad culinaria local..."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN MENÚ DIGITAL -->
+    <section id="menu" class="py-5 bg-white">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="display-4 fw-bold text-success-custom">Nuestra Carta</h2>
+          <p class="text-muted">
+            Sabores auténticos con ingredientes de nuestra zona
+          </p>
+          <div class="divider-custom mx-auto"></div>
+        </div>
+
+        <!-- Navegación de Categorías -->
+        <ul
+          class="nav nav-pills mb-5 justify-content-center custom-pills"
+          id="pills-tab"
+          role="tablist"
+        >
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active"
+              id="pills-trucha-tab"
+              data-bs-toggle="pill"
+              data-bs-target="#pills-trucha"
+              type="button"
+              role="tab"
+            >
+              Especialidades en Trucha
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="pills-entradas-tab"
+              data-bs-toggle="pill"
+              data-bs-target="#pills-entradas"
+              type="button"
+              role="tab"
+            >
+              Entradas y Caldos
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="pills-bebidas-tab"
+              data-bs-toggle="pill"
+              data-bs-target="#pills-bebidas"
+              type="button"
+              role="tab"
+            >
+              Bebidas Naturales
+            </button>
+          </li>
+        </ul>
+
+        <!-- Contenido del Menú -->
+        <div class="tab-content" id="pills-tabContent">
+          <!-- CATEGORÍA: TRUCHA (Especialidad) -->
+          <div
+            class="tab-pane fade show active"
+            id="pills-trucha"
+            role="tabpanel"
+          >
+            <div class="row g-4">
+              <!-- Plato 1 -->
+              <div class="col-md-6 col-lg-4">
+                <div class="card menu-card h-100 border-0 shadow-sm">
+                  <div class="position-relative">
+                    <img
+                      src="https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?auto=format&fit=crop&q=80"
+                      class="card-img-top"
+                      alt="Trucha Frita"
+                    />
+                    <span class="badge badge-special">Especialidad</span>
+                  </div>
+                  <div class="card-body text-center">
+                    <h5 class="card-title fw-bold">Trucha Frita Tradicional</h5>
+                    <p class="card-text text-muted small">
+                      Acompañada de papas doradas, ensalada fresca y arroz
+                      graneado.
+                    </p>
+                    <div class="price-tag">S/ 25.00</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Plato 2 -->
+              <div class="col-md-6 col-lg-4">
+                <div class="card menu-card h-100 border-0 shadow-sm">
+                  <img
+                    src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80"
+                    class="card-img-top"
+                    alt="Trucha a la Parrilla"
+                  />
+                  <div class="card-body text-center">
+                    <h5 class="card-title fw-bold">Trucha a la Parrilla</h5>
+                    <p class="card-text text-muted small">
+                      Cocinada a las brasas con finas hierbas del huerto.
+                    </p>
+                    <div class="price-tag">S/ 28.00</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Plato 3 -->
+              <div class="col-md-6 col-lg-4">
+                <div class="card menu-card h-100 border-0 shadow-sm">
+                  <img
+                    src="https://images.unsplash.com/photo-1534939561126-855b8675edd7?auto=format&fit=crop&q=80"
+                    class="card-img-top"
+                    alt="Ceviche de Trucha"
+                  />
+                  <div class="card-body text-center">
+                    <h5 class="card-title fw-bold">Ceviche de Trucha</h5>
+                    <p class="card-text text-muted small">
+                      Trucha fresca marinada en limón de Chanchamayo y especias.
+                    </p>
+                    <div class="price-tag">S/ 30.00</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CATEGORÍA: ENTRADAS Y CALDOS (Actualizado con imágenes) -->
+          <div class="tab-pane fade" id="pills-entradas" role="tabpanel">
+            <div class="row g-4">
+              <!-- Entrada 1 -->
+              <div class="col-md-6 col-lg-4">
+                <div class="card menu-card h-100 border-0 shadow-sm">
+                  <img
+                    src="images/papa-huancaina-01.jpg"
+                    class="card-img-top"
+                    alt="Papa a la Huancaina"
+                  />
+                  <div class="card-body text-center">
+                    <h5 class="card-title fw-bold">Papa a la Huancaína</h5>
+                    <p class="card-text text-muted small">
+                      Salsa cremosa artesanal con ají amarillo sobre papas
+                      nativas de la zona.
+                    </p>
+                    <div class="price-tag">S/ 12.00</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Entrada 2 -->
+              <div class="col-md-6 col-lg-4">
+                <div class="card menu-card h-100 border-0 shadow-sm">
+                  <img
+                    src="images/caldo-gallina.jpg"
+                    class="card-img-top"
+                    alt="Caldo de Gallina"
+                  />
+                  <div class="card-body text-center">
+                    <h5 class="card-title fw-bold">Caldo de Gallina Jaujino</h5>
+                    <p class="card-text text-muted small">
+                      Concentrado potente de gallina de corral, fideos, huevo y
+                      su toque de kion.
+                    </p>
+                    <div class="price-tag">S/ 15.00</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CATEGORÍA: BEBIDAS NATURALES (Actualizado con imágenes) -->
+          <div class="tab-pane fade" id="pills-bebidas" role="tabpanel">
+            <div class="row g-4">
+              <!-- Bebida 1 -->
+              <div class="col-md-6 col-lg-4">
+                <div class="card menu-card h-100 border-0 shadow-sm">
+                  <img
+                    src="https://www.shutterstock.com/image-photo/chicha-morada-peruvian-drink-260nw-1214700280.jpg"
+                    class="card-img-top"
+                    alt="Chicha Morada"
+                  />
+                  <div class="card-body text-center">
+                    <h5 class="card-title fw-bold">Chicha Morada (Jarra)</h5>
+                    <p class="card-text text-muted small">
+                      Preparada con maíz morado del valle, piña y un toque de
+                      canela.
+                    </p>
+                    <div class="price-tag">S/ 15.00</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Bebida 2 -->
+              <div class="col-md-6 col-lg-4">
+                <div class="card menu-card h-100 border-0 shadow-sm">
+                  <img
+                    src="https://andinoperu.b-cdn.net/wp-content/uploads/2024/10/mate-de-coca-cusco-peru.webp"
+                    class="card-img-top"
+                    alt="Mate de Coca"
+                  />
+                  <div class="card-body text-center">
+                    <h5 class="card-title fw-bold">Mate de Coca</h5>
+                    <p class="card-text text-muted small">
+                      Infusión natural perfecta para disfrutar del clima de
+                      Masma Chicche.
+                    </p>
+                    <div class="price-tag">S/ 4.00</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN RESERVAS -->
+    <section id="reservas" class="py-5 bg-light">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+
+          <!-- INFORMACIÓN -->
+          <div class="col-lg-5">
+            <div
+                    class="reservation-info p-4 rounded-4 shadow-sm bg-white border-start border-success border-5"
+            >
+
+              <h2 class="display-6 fw-bold text-success-custom mb-4">
+                Asegura tu lugar en el paraíso
+              </h2>
+
+              <p class="text-muted">
+                Ven a disfrutar con tu familia o amigos de la mejor trucha de
+                Jauja.
+              </p>
+
+            </div>
+          </div>
+
+          <!-- FORMULARIO -->
+          <div class="col-lg-7">
+            <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5">
+
+              <form id="formReserva">
+
+                <div class="row g-3">
+
+                  <h4 class="fw-bold mb-3">
+                    <i class="fas fa-calendar-check me-2"></i>
+                    Detalles de tu visita
+                  </h4>
+
+                  <!-- NOMBRE -->
+                  <div class="col-md-6">
+
+                    <label class="form-label small fw-bold">
+                      Nombre Completo
+                    </label>
+
+                    <input
+                            type="text"
+                            id="nombre"
+                            class="form-control bg-light border-0 py-3"
+                            readonly
+                    >
+
+                  </div>
+
+                  <!-- TELÉFONO -->
+                  <div class="col-md-6">
+
+                    <label class="form-label small fw-bold">
+                      Teléfono
+                    </label>
+
+                    <input
+                            type="tel"
+                            id="telefono"
+                            class="form-control bg-light border-0 py-3"
+                            placeholder="987654321"
+                            required
+                    >
+
+                  </div>
+
+                  <!-- FECHA -->
+                  <div class="col-md-4">
+
+                    <label class="form-label small fw-bold">
+                      Fecha
+                    </label>
+
+                    <input
+                            type="date"
+                            id="fecha"
+                            class="form-control bg-light border-0 py-3"
+                            required
+                    >
+
+                  </div>
+
+                  <!-- HORA -->
+                  <div class="col-md-4">
+
+                    <label class="form-label small fw-bold">
+                      Hora
+                    </label>
+
+                    <select
+                            id="hora"
+                            class="form-select bg-light border-0 py-3"
+                            required
+                    >
+
+                      <option value="" selected disabled>
+                        Selecciona...
+                      </option>
+
+                      <option>10:00 AM</option>
+                      <option>12:00 PM</option>
+                      <option>2:00 PM</option>
+                      <option>4:00 PM</option>
+
+                    </select>
+
+                  </div>
+
+                  <!-- PERSONAS -->
+                  <div class="col-md-4">
+
+                    <label class="form-label small fw-bold">
+                      N° Personas
+                    </label>
+
+                    <input
+                            type="number"
+                            id="personas"
+                            class="form-control bg-light border-0 py-3"
+                            min="1"
+                            max="50"
+                            required
+                    >
+                    <small id="personasHint" class="text-muted mt-1 d-block"></small>
+
+                  </div>
+
+                  <!-- NOTAS -->
+                  <div class="col-12">
+
+                    <label class="form-label small fw-bold">
+                      Notas
+                    </label>
+
+                    <textarea
+                            id="notas"
+                            class="form-control bg-light border-0"
+                            rows="3"
+                    ></textarea>
+
+                  </div>
+
+                  <!-- BOTÓN -->
+                  <div class="col-12 mt-4">
+
+                    <button
+                            type="submit"
+                            class="btn btn-primary-custom w-100 py-3 fw-bold shadow"
+                    >
+                      CONFIRMAR MI RESERVA
+                    </button>
+
+                  </div>
+
+                </div>
+
+              </form>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECCIÓN TURISMO (Naturaleza y Aventura) -->
+    <section id="turismo" class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="display-4 fw-bold text-success-custom">
+            Explora Masma Chicche
+          </h2>
+          <p class="text-muted">
+            Complementa tu experiencia gastronómica con la belleza natural de
+            Jauja
+          </p>
+          <div class="divider-custom mx-auto"></div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Atractivo 1: Bosque de Puyas -->
+          <div class="col-md-6 col-lg-4">
+            <div
+              class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80"
+                class="card-img-top"
+                alt="Bosque de Puyas"
+                style="height: 250px; object-fit: cover"
+              />
+              <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-2">
+                  <i class="fas fa-seedling text-success me-2"></i>
+                  <span class="text-uppercase small fw-bold text-muted"
+                    >A 10 min de distancia</span
+                  >
+                </div>
+                <h5 class="card-title fw-bold">Bosque de Puyas Raimondi</h5>
+                <p class="card-text text-muted">
+                  Maravíllate con estas plantas milenarias únicas en los Andes.
+                  El acceso es sencillo: 10 minutos en auto y una breve caminata
+                  de aire puro.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Atractivo 2: Trekking -->
+          <div class="col-md-6 col-lg-4">
+            <div
+              class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&q=80"
+                class="card-img-top"
+                alt="Trekking"
+                style="height: 250px; object-fit: cover"
+              />
+              <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-2">
+                  <i class="fas fa-walking text-success me-2"></i>
+                  <span class="text-uppercase small fw-bold text-muted"
+                    >Actividad libre</span
+                  >
+                </div>
+                <h5 class="card-title fw-bold">Rutas de Senderismo</h5>
+                <p class="card-text text-muted">
+                  Masma Chicche ofrece senderos naturales ideales para
+                  desconectarse de la ciudad y conectar con la paz del campo
+                  jaujino.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Atractivo 3: Fotografía -->
+          <div class="col-md-6 col-lg-4">
+            <div
+              class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80"
+                class="card-img-top"
+                alt="Paisajes"
+                style="height: 250px; object-fit: cover"
+              />
+              <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-2">
+                  <i class="fas fa-camera text-success me-2"></i>
+                  <span class="text-uppercase small fw-bold text-muted"
+                    >Miradores Naturales</span
+                  >
+                </div>
+                <h5 class="card-title fw-bold">Atardeceres Serranos</h5>
+                <p class="card-text text-muted">
+                  Nuestra ubicación privilegiada permite capturar los mejores
+                  paisajes del Valle del Mantaro al atardecer.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN UBICACIÓN (Mapa y Cómo Llegar) -->
+    <section id="ubicacion" class="py-5 bg-white">
+      <div class="container">
+        <div class="row g-0 shadow-lg rounded-4 overflow-hidden">
+          <!-- Información de dirección -->
+          <div
+            class="col-lg-4 bg-success-custom p-5 text-white d-flex flex-column justify-content-center"
+          >
+            <h2 class="fw-bold mb-4">¿Cómo llegar?</h2>
+            <div class="d-flex mb-4">
+              <i class="fas fa-map-marker-alt fa-2x me-3"></i>
+              <div>
+                <h5 class="mb-1">Dirección</h5>
+                <p class="mb-0">
+                  Masma Chicche, Jauja - Junín. <br />A 20 minutos de la plaza
+                  de Jauja.
+                </p>
+              </div>
+            </div>
+            <div class="d-flex mb-4">
+              <i class="fas fa-car fa-2x me-3"></i>
+              <div>
+                <h5 class="mb-1">En auto</h5>
+                <p class="mb-0">
+                  Tomar la carretera hacia Masma. Contamos con amplio
+                  estacionamiento gratuito.
+                </p>
+              </div>
+            </div>
+            <div class="d-flex">
+              <i class="fab fa-whatsapp fa-2x me-3"></i>
+              <div>
+                <h5 class="mb-1">¿Te perdiste?</h5>
+                <p class="mb-0">
+                  Escríbenos para enviarte nuestra ubicación en tiempo real.
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Mapa de Google (Iframe) -->
+          <div class="col-lg-8" style="min-height: 400px">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15617.925232773177!2d-75.419131!3d-11.758801!2m3!1f0!2f0!3f0!3m2!1i1024!2i1080!4f13.1!3m3!1m2!1s0x910eb0f6e520f92b%3A0x63319087c5417036!2sMasma%20Chicche!5e0!3m2!1ses!2spe!4v1700000000000!5m2!1ses!2spe"
+              width="100%"
+              height="100%"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+            >
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-4 text-white">
+      <div class="container text-center">
+        <p class="mb-0">
+          © 2024 Sabores de mi Tierra - Recreo Campestre. Jauja, Perú.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document
+  .getElementById("formReserva")
+  .addEventListener("submit", async function (e) {
+
+    e.preventDefault();
+
+    // VALIDAR LOGIN
+    const usuarioId = localStorage.getItem("usuarioId");
+
+    if (!usuarioId) {
+      alert("Debes iniciar sesión para reservar");
+      window.location.href = "login.html";
+      return;
+    }
+
+    // OBTENER DATOS
+    const reserva = {
+      fecha: document.getElementById("fecha").value,
+      hora: document.getElementById("hora").value,
+      personas: document.getElementById("personas").value,
+      notas: document.getElementById("notas").value,
+
+      usuario: {
+        id: usuarioId
+      }
+    };
+
+    try {
+
+      const response = await fetch("http://localhost:8080/reservas", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(reserva)
+      });
+
+      if(response.ok) {
+
+        alert("Reserva registrada correctamente");
+
+        this.reset();
+
+      } else {
+
+        alert("Error al registrar reserva");
+
+      }
+
+    } catch(error) {
+
+      console.error(error);
+
+      alert("Error de conexión con el servidor");
+
+    }
+
+});
+
+      const rol = localStorage.getItem("rol");
+
+if (rol === "TRABAJADOR") {
+    const btn = document.getElementById("btnTrabajador");
+    if(btn) {
+        btn.classList.remove("d-none");
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const usuarioId = localStorage.getItem("usuarioId");
+    const nombre = localStorage.getItem("nombre");
+    const navAuth = document.getElementById("navAuth");
+    
+    if (usuarioId) {
+        if (navAuth) {
+            const primerNombre = nombre ? nombre.split(' ')[0] : "Usuario";
+            navAuth.classList.add("dropdown", "profile-dropdown");
+            const rol = localStorage.getItem("rol");
+            let adminLink = "";
+            let trabajadorLink = "";
+            
+            if (rol === "ADMIN") {
+                adminLink = `<li><a class="dropdown-item py-2 fw-bold text-primary" href="admin.html"><i class="fas fa-user-shield me-2"></i>Panel de Administrador</a></li>`;
+            } else if (rol === "TRABAJADOR") {
+                trabajadorLink = `<li><a class="dropdown-item py-2 fw-bold text-success" href="trabajador.html"><i class="fas fa-concierge-bell me-2"></i>Panel de Trabajador</a></li>`;
+            }
+
+            navAuth.innerHTML = `
+              <a class="nav-link text-white d-flex align-items-center" href="#" id="navbarDropdown" role="button" aria-expanded="false">
+                <div class="rounded-circle bg-white text-success d-flex justify-content-center align-items-center me-2 shadow-sm" style="width: 35px; height: 35px;">
+                  <i class="fas fa-user"></i>
+                </div>
+                <span class="fw-bold">${primerNombre}</span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="navbarDropdown">
+                ${adminLink}
+                ${trabajadorLink}
+                <li><a class="dropdown-item py-2" href="#"><i class="fas fa-key me-2 text-muted"></i>Cambio de contraseña</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item py-2 text-danger" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión</a></li>
+              </ul>
+            `;
+        }
+        const nombreInput = document.getElementById("nombre");
+        if (nombreInput) {
+            nombreInput.value = nombre;
+        }
+
+        const tipoUsuario = localStorage.getItem("tipoUsuario");
+        const personasInput = document.getElementById("personas");
+        const personasHint = document.getElementById("personasHint");
+        if (personasInput) {
+            if (tipoUsuario === "EMPRESA") {
+                // Empresa: mínimo 50, máximo 1000
+                personasInput.min = "50";
+                personasInput.max = "1000";
+                personasInput.value = "50";
+                if (personasHint) {
+                    personasHint.innerHTML = '<i class="fas fa-building me-1 text-success"></i>Empresa: mínimo 50 personas, máximo 1000.';
+                }
+            } else {
+                // Persona normal: mínimo 1, máximo 50
+                personasInput.min = "1";
+                personasInput.max = "50";
+                if (personasHint) {
+                    personasHint.innerHTML = '<i class="fas fa-user me-1 text-success"></i>Reserva personal: máximo 50 personas.';
+                }
+            }
+        }
+    } else {
+        if (navAuth) {
+            navAuth.classList.remove("dropdown", "profile-dropdown");
+            navAuth.innerHTML = `<a class="btn btn-outline-light" href="login.html">Iniciar Sesión</a>`;
+        }
+    }
+});
+
+function logout() {
+    localStorage.removeItem("usuarioId");
+    localStorage.removeItem("nombre");
+    localStorage.removeItem("rol");
+    window.location.reload();
+}
+    </script>
+
+
+  </body>
+</html>
